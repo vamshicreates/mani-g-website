@@ -103,6 +103,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .card p{margin:0}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
 .novel{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:20px}
+.bookimg{display:block;width:clamp(220px,26vw,320px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(70,40,0,.6)}.bookimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.novel:hover .bookimg img{transform:scale(1.03)}
 .book{width:clamp(150px,18vw,210px);aspect-ratio:2/3;border-radius:4px 12px 12px 4px;background:linear-gradient(90deg,#0f0f0f 0 7%,#1d1d1d 7% 9%,#151515 9%);color:#fff;padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:18px 24px 40px -18px rgba(0,0,0,.55),inset -2px 0 0 #333;font-family:Figtree,sans-serif}
 .book b{font:600 clamp(22px,2.4vw,27px)/1.25 'Noto Serif Telugu',serif;color:var(--sun)}.book b span{display:block}
 .book small{font-size:11px;opacity:.7}
@@ -131,7 +132,7 @@ a{color:inherit}img{display:block;max-width:100%}
 
     <p class="bigword" style="margin-top:clamp(60px,8vw,110px)" aria-hidden="true">paper<i></i></p>
     <article class="card gold novel">
-      <div class="book" aria-hidden="true"><small>నవల · A novel</small><b lang="te"><span>నాన్నకు</span><span>ప్రేమ</span><span>కోపం</span><span>మర్యాదతో…</span></b><small>Mani G</small></div>
+      <picture class="bookimg"><source type="image/webp" srcset="images/book-nannaku-prema.webp"><img src="images/book-nannaku-prema.jpg" alt="Cover of Mani G's Telugu novel నాన్నకు ప్రేమ కోపం మర్యాదతో…: a father and son riding a bicycle under a streetlight" width="800" height="1000" loading="lazy"></picture>
       <div>
         <span class="tag">Now on Amazon · My first novel</span>
         <h3 style="margin:10px 0 12px;font-family:'Noto Serif Telugu',Figtree,serif;font-weight:500;line-height:1.35" lang="te">నాన్నకు ప్రేమ కోపం మర్యాదతో…</h3>
@@ -144,15 +145,15 @@ a{color:inherit}img{display:block;max-width:100%}
 
 <style>
 .about{position:relative;min-height:clamp(460px,62vw,720px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;margin:0 max(1.2vw,10px);border-radius:28px}
-.about img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 18%}
+.about picture,.about img{position:absolute;inset:0;width:100%;height:100%}.about img{object-fit:cover;object-position:60% 28%}
 .about::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.82))}
 .about .wrap{position:relative;z-index:1;padding-bottom:clamp(30px,5vw,64px);width:100%}
 .about h2{max-width:18ch}.about h2 em{font-style:normal;color:var(--sun)}
 .about p{max-width:52ch;font-size:19px;margin:16px 0 22px}
-@media(max-width:600px){.about{min-height:560px}.about img{object-position:62% 20%}.about::after{background:linear-gradient(180deg,rgba(0,0,0,0) 15%,rgba(0,0,0,.9) 60%)}.about p{font-size:17px}}
+@media(max-width:600px){.about{min-height:560px}.about img{object-position:55% 20%}.about::after{background:linear-gradient(180deg,rgba(0,0,0,0) 15%,rgba(0,0,0,.9) 60%)}.about p{font-size:17px}}
 </style>
 <section class="about" id="about" aria-labelledby="about-h">
-  <img src="images/mani-hero-1400.jpg" alt="" loading="lazy" width="1400" height="1750">
+  <picture><source type="image/webp" srcset="images/mani-about-800.webp 800w, images/mani-about-1600.webp 1600w" sizes="100vw"><img src="images/mani-about-1600.jpg" srcset="images/mani-about-800.jpg 800w, images/mani-about-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" width="1600" height="1600"></picture>
   <div class="wrap">
     <h2 id="about-h">Engineer by degree. <em>Filmmaker by choice.</em></h2>
     <p>I studied engineering at NIT Warangal before choosing cinema. Two feature films and a novel later, the work still starts in the same place: a desk, a blank page and a story that won't leave me alone.</p>
