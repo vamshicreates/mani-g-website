@@ -193,38 +193,32 @@ a{color:inherit}img{display:block;max-width:100%}
 
 <style>
 .letters{background:var(--paper);padding:clamp(70px,9vw,130px) 0}
-.lgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:start}
-.lgrid>div:first-child{position:sticky;top:100px}
-.letters .lede{font-size:19px;color:#3d3d3d;margin:18px 0 14px;max-width:40ch}.count{font:600 14px Figtree,sans-serif;color:#9a6b05;margin:0}
-.feat{background:var(--sun2);border-radius:28px;padding:clamp(22px,3vw,36px);margin-bottom:28px}
-.feat .meta{font:600 13px Figtree,sans-serif;color:var(--muted)}
-.feat h3{font-size:clamp(28px,3vw,38px);margin:10px 0 12px}
-.feat blockquote{margin:0 0 18px;font-size:20px;line-height:1.45;padding-left:16px;border-left:3px solid var(--ink)}
-.feat a{font:500 15px Figtree,sans-serif;text-underline-offset:5px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.tabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #d6d6d6;background:#fff;font:500 14px Figtree,sans-serif;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;padding:20px 0;border-bottom:1px solid #e8e8e8}
-.list .src{font:600 12px Figtree,sans-serif;color:#b07b10;padding-top:6px}
-.list h4{margin:0 0 4px;font:400 21px/1.2 Figtree,sans-serif;letter-spacing:-.015em}
-.list h4 a{text-decoration:none}.list h4 a:hover{text-decoration:underline;text-underline-offset:4px}
-.list p{margin:0;color:#666;font-size:16px}
-.list time{font:400 13px Figtree,sans-serif;color:#888;white-space:nowrap;padding-top:6px}
-@media(max-width:860px){.lgrid{grid-template-columns:1fr}.lgrid>div:first-child{position:static}}
-@media(max-width:520px){.list li{grid-template-columns:1fr auto}.list .src{grid-column:1/-1;padding:0}}
+.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.letters .lede{font-size:19px;color:#3d3d3d;margin:16px 0 0;max-width:44ch}.count{font:600 14px Figtree,sans-serif;color:#9a6b05;margin:0}
+.lgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.lcard{display:flex;flex-direction:column;gap:12px;height:100%;min-height:240px;padding:18px 16px 16px;border-radius:24px;background:#fff6dd;border:1px solid #f1e3b8;text-decoration:none;color:inherit;transition:background .25s,transform .25s,border-color .25s}
+.lcard:hover,.lcard:focus-visible{background:var(--sun);border-color:var(--sun);transform:translateY(-5px)}
+.lcard .num{font:300 clamp(46px,4.6vw,64px)/.85 Figtree,sans-serif;letter-spacing:-.05em;display:flex;justify-content:space-between;align-items:flex-start}
+.lcard .new{font:600 11px Figtree,sans-serif;letter-spacing:0;background:var(--ink);color:#fff;border-radius:999px;padding:4px 9px;line-height:1}
+.lcard h3{font:400 18px/1.25 Figtree,sans-serif;letter-spacing:-.012em;margin:0}
+.lcard .m{margin-top:auto;font:600 12px Figtree,sans-serif;color:#8a5f05;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lcard:hover .m{color:var(--ink)}
+.more-row{display:flex;justify-content:center;margin-top:30px}.more-row[hidden]{display:none}
+.more-row button{cursor:pointer}
+@media(max-width:1100px){.lgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lcard{min-height:230px;padding:14px 12px 12px;border-radius:20px}.lcard h3{font-size:16px}}
 </style>
 <section class="letters" id="letters" aria-labelledby="letters-h">
-  <div class="wrap lgrid">
-    <div>
-      <h2 id="letters-h">Letters from Mani.</h2>
-      <p class="lede">I write about screenwriting, filmmaking and the creative life: the traps, the waiting, the small fixes that save a script. Every essay is right here, free to read.</p>
+  <div class="wrap">
+    <div class="lhead">
+      <div>
+        <h2 id="letters-h">Letters from Mani.</h2>
+        <p class="lede">I write about screenwriting, filmmaking and the creative life: the traps, the waiting, the small fixes that save a script. Every essay is right here, free to read.</p>
+      </div>
       <p class="count" id="count" aria-live="polite"></p>
     </div>
-    <div>
-      <article class="feat" id="feat"></article>
-      <ul class="list" id="list"></ul>
-    </div>
+    <ol class="lgrid" id="lgrid"></ol>
+    <div class="more-row" id="moreRow" hidden><button type="button" class="btn" id="more">Show all essays</button></div>
   </div>
 </section>
 
@@ -305,14 +299,18 @@ a{color:inherit}img{display:block;max-width:100%}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
 const href=p=>'blog/'+encodeURIComponent(p.slug)+'/';
-const feat=document.getElementById('feat'),list=document.getElementById('list'),count=document.getElementById('count'),st=document.getElementById('stripes');
+const grid=document.getElementById('lgrid'),count=document.getElementById('count'),st=document.getElementById('stripes');
 const label=t=>{let s=t.replace(/^the\s+/i,'').toUpperCase();if(s.length>22){s=s.slice(0,22);s=s.slice(0,s.lastIndexOf(' ')>8?s.lastIndexOf(' '):22)}return s.replace(/[^A-Z0-9' ]+$/,'')};
 fetch('blog/posts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(posts=>{
   if(!posts.length)throw 0;
-  const f=posts[0];
   count.textContent=posts.length+' essays so far';
-  feat.innerHTML=`<span class="meta">Latest letter · ${esc(fmt(f.date))} · ${f.mins} min read</span><h3>${esc(f.title)}</h3><blockquote>${esc(f.excerpt)}</blockquote><a href="${href(f)}">Read the letter →</a>`;
-  list.innerHTML=posts.slice(1).map(p=>`<li><span class="src">${p.mins} min</span><div><h4><a href="${href(p)}">${esc(p.title)}</a></h4><p>${esc(p.excerpt)}</p></div><time datetime="${esc(p.date)}">${esc(fmt(p.date))}</time></li>`).join('');
+  const SHOW=18;
+  grid.innerHTML=posts.map((p,i)=>`<li${i>=SHOW?' hidden data-extra':''}><a class="lcard" href="${href(p)}"><span class="num" aria-hidden="true">${i+1}${i===0?'<span class="new">Latest</span>':''}</span><h3>${esc(p.title)}</h3><span class="m"><time datetime="${esc(p.date)}">${esc(fmt(p.date))}</time><span>${p.mins} min read</span></span></a></li>`).join('');
+  if(posts.length>SHOW){
+    const row=document.getElementById('moreRow'),btn=document.getElementById('more');
+    row.hidden=false;btn.textContent='Show all '+posts.length+' essays';
+    btn.addEventListener('click',()=>{grid.querySelectorAll('[data-extra]').forEach(x=>x.hidden=false);row.hidden=true});
+  }
   const want=['the-treadmill-trap','the-antagonist-is-not-the-villain','chekhovs-gun-vs-true-foreshadowing','weaponizing-exposition','the-hardest-part-of-filmmaking-is','the-trap-of-the-next-project','turn-off-the-internal-critic'];
   let picks=want.map(s=>posts.find(p=>p.slug===s)).filter(Boolean);
   if(picks.length<7)picks=posts.slice(0,7);
@@ -325,7 +323,7 @@ fetch('blog/posts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(posts=
     b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:761px)').matches)open(b)});
   });
 }).catch(()=>{
-  feat.innerHTML='<h3>Essays are on their way.</h3><blockquote>Check back soon for new letters.</blockquote>';
+  grid.innerHTML='<li style="grid-column:1/-1">Essays are on their way. Check back soon.</li>';
   document.querySelector('.craft').hidden=true;
 });
 }
