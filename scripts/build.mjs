@@ -102,9 +102,11 @@ const page = (p, prev, next) => `<!DOCTYPE html>
 <meta name="description" content="${esc(p.excerpt)}">
 <meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.excerpt)}"><meta property="og:image" content="/images/og.jpg"><meta property="og:type" content="article">
 <meta name="theme-color" content="#F5B83D">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;600;800&family=Forum&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/figtree.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/forum.woff2" crossorigin>
 <style>
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(/fonts/figtree.woff2) format("woff2")}
+@font-face{font-family:Forum;font-weight:400;font-display:swap;src:url(/fonts/forum.woff2) format("woff2")}
 :root{--sun:#F5B83D;--ink:#0b0b0b}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:20px/1.75 Forum,Georgia,serif;overflow-x:clip}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -140,6 +142,7 @@ await rm(OUT, { recursive: true, force: true });
 await mkdir(`${OUT}/blog/img`, { recursive: true });
 await cp('index.html', `${OUT}/index.html`);
 await cp('images', `${OUT}/images`, { recursive: true });
+await cp('fonts', `${OUT}/fonts`, { recursive: true });
 
 const sub = await fromSubstack();
 const all = [...sub, ...(await fromMedium(sub))].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, MAX);
@@ -156,5 +159,11 @@ await Promise.all(posts.map(async (p, i) => {
   await mkdir(`${OUT}/blog/${p.slug}`, { recursive: true });
   await writeFile(`${OUT}/blog/${p.slug}/index.html`, page(p, posts[i + 1], posts[i - 1]));
 }));
-await writeFile(`${OUT}/blog/posts.json`, JSON.stringify(posts.map(({ html, ...p }) => p)));
+const list = posts.map(({ html, ...p }) => p);
+await writeFile(`${OUT}/blog/posts.json`, JSON.stringify(list));
+// inline the essay list into the home page so it renders without an extra request
+const home = await readFile(`${OUT}/index.html`, 'utf8');
+const marker = '<script type="application/json" id="posts-data">[]</script>';
+if (!home.includes(marker)) throw new Error('posts-data marker missing in index.html');
+await writeFile(`${OUT}/index.html`, home.replace(marker, () => `<script type="application/json" id="posts-data">${JSON.stringify(list).replace(/</g, '\\u003c')}</script>`));
 console.log(`Built ${posts.length} essays (${sub.length} from Substack), ${images.size} images.`);

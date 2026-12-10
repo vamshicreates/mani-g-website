@@ -10,8 +10,8 @@
 <meta property="og:description" content="Stories on screen and on paper.">
 <meta property="og:image" content="images/og.jpg">
 <meta name="theme-color" content="#F5B83D">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;600;800&family=Noto+Serif+Telugu:wght@500;600&family=Forum&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="fonts/figtree.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/forum.woff2" crossorigin>
 <link rel="preload" as="image" href="images/mani-hero-1400.webp" imagesrcset="images/mani-hero-800.webp 800w, images/mani-hero-1400.webp 1400w" imagesizes="(max-width:600px) 80vw, 460px">
 <style>
 /* VOICE: warm, personal, a storyteller talking to you, after dawnsaunders.com
@@ -19,6 +19,9 @@
    PICTURE: Mani's flying-pages portrait in an arch, rising through the "mani." wordmark
    COLOUR and TYPE: golden yellow #F5B83D, black, paper white; Figtree 300 headings, Forum serif body
    LAYOUT: full-bleed bands alternating gold and black, 1240px content, cards and accordions */
+@font-face{font-family:Figtree;font-weight:300 900;font-style:normal;font-display:swap;src:url(fonts/figtree.woff2) format("woff2")}
+@font-face{font-family:Forum;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/forum.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif Telugu";font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D;src:url(fonts/noto-serif-telugu-title.woff2) format("woff2")}
 :root{color-scheme:light;--sun:#F5B83D;--sun2:#FBD27A;--ink:#0b0b0b;--paper:#fff;--brown:#2a1c06;--muted:#6b5a35;--blue:#1f3f86}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -62,8 +65,8 @@ a{color:inherit}img{display:block;max-width:100%}
 @keyframes rise{from{transform:translateY(.12em) scaleY(.2);opacity:0}to{transform:none;opacity:1}}
 .hero-word{font-size:clamp(60px,20.5vw,290px);letter-spacing:-.06em;margin-top:clamp(-18px,-1.2vw,-4px)}
 .portrait{position:relative;z-index:2;width:min(460px,78vw);margin:clamp(-44px,-3vw,-8px) auto 0;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(60,35,0,.55);background:#c9a36a}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:up 1.2s cubic-bezier(.2,.8,.2,1) both}
-@keyframes up{from{transform:translateY(40px) scale(1.04);opacity:0}to{transform:none;opacity:1}}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(28px) scale(1.03)}to{transform:none}}
 .intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;padding:clamp(40px,6vw,80px) 0 clamp(30px,4vw,56px)}
 .intro h1{font-size:clamp(40px,5.2vw,58px);letter-spacing:-.035em}
 .intro p{margin:0;font-size:clamp(17px,1.6vw,20px);max-width:44ch}
@@ -294,6 +297,7 @@ a{color:inherit}img{display:block;max-width:100%}
   </div>
 </footer>
 
+<script type="application/json" id="posts-data">[]</script>
 <script>
 {
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -301,7 +305,8 @@ const fmt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'
 const href=p=>'blog/'+encodeURIComponent(p.slug)+'/';
 const grid=document.getElementById('lgrid'),count=document.getElementById('count'),st=document.getElementById('stripes');
 const label=t=>{let s=t.replace(/^the\s+/i,'').toUpperCase();if(s.length>22){s=s.slice(0,22);s=s.slice(0,s.lastIndexOf(' ')>8?s.lastIndexOf(' '):22)}return s.replace(/[^A-Z0-9' ]+$/,'')};
-fetch('blog/posts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(posts=>{
+let inline=[];try{inline=JSON.parse(document.getElementById('posts-data').textContent)||[]}catch(e){}
+(inline.length?Promise.resolve(inline):fetch('blog/posts.json').then(r=>{if(!r.ok)throw 0;return r.json()})).then(posts=>{
   if(!posts.length)throw 0;
   count.textContent=posts.length+' essays so far';
   const SHOW=18;
