@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mani G | Filmmaker, Writer, Storyteller</title>
+<meta name="claude:search" content="A personal website for a Telugu filmmaker and writer, with a golden-yellow and black poster look, a giant lowercase name wordmark over his portrait, his two feature films with their posters, his first Telugu novel, essays on screenwriting craft from Substack and Medium, a FAQ and a contact call to action. Similar to an author or director portfolio site.">
+<meta name="description" content="Mani G is a filmmaker, writer and storyteller. Director of Thellavarithe Guruvaram and Vidya Vasula Aham, author, and writer of essays on the craft of cinema.">
+<meta property="og:title" content="Mani G | Filmmaker, Writer, Storyteller">
+<meta property="og:description" content="Stories on screen and on paper.">
+<meta property="og:image" content="images/og.jpg">
+<meta name="theme-color" content="#F5B83D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;600;800&family=Noto+Serif+Telugu:wght@500;600&family=Forum&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/mani-hero-1400.webp" imagesrcset="images/mani-hero-800.webp 800w, images/mani-hero-1400.webp 1400w" imagesizes="(max-width:600px) 80vw, 460px">
+<style>
+/* VOICE: warm, personal, a storyteller talking to you, after dawnsaunders.com
+   IDEA: a sunrise poster: golden-hour yellow field, black night, a giant lowercase name
+   PICTURE: Mani's flying-pages portrait in an arch, rising through the "mani." wordmark
+   COLOUR and TYPE: golden yellow #F5B83D, black, paper white; Figtree 300 headings, Forum serif body
+   LAYOUT: full-bleed bands alternating gold and black, 1240px content, cards and accordions */
+:root{color-scheme:light;--sun:#F5B83D;--sun2:#FBD27A;--ink:#0b0b0b;--paper:#fff;--brown:#2a1c06;--muted:#6b5a35;--blue:#1f3f86}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ink);color:var(--ink);font:17px/1.6 Forum,Georgia,serif;overflow-x:clip}
+h1,h2,h3,.sans{font-family:Figtree,system-ui,sans-serif;font-weight:300;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.035em}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px Figtree,sans-serif;text-decoration:none;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:inherit;border-color:currentColor}.btn.light{background:#fff;color:var(--ink);border-color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:#fff;padding:10px 16px}.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<style>
+.top{position:sticky;top:0;z-index:50;background:var(--sun)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{font:800 21px Figtree,sans-serif;letter-spacing:-.04em;text-decoration:none}.logo span{font-weight:300}
+.nav{display:flex;gap:26px;font:400 15px Figtree,sans-serif}.nav a{text-decoration:none}.nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.top .btn{min-height:40px;padding:0 18px;font-size:14px}
+.dot-i{display:inline-block;width:14px;height:7px;border-radius:14px 14px 0 0;background:var(--sun)}
+@media(max-width:760px){.nav{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Mani G, home">mani<span> g.</span></a>
+    <nav class="nav" aria-label="Main"><a href="#films">Films</a><a href="#letters">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <a class="btn" href="https://manikanthgelli.substack.com/" target="_blank" rel="noopener"><i class="dot-i" aria-hidden="true"></i>Read my letters</a>
+  </div>
+</header>
+
+<main id="main">
+<style>
+.hero{background:var(--sun);padding:clamp(20px,4vw,48px) 0 0;border-radius:0 0 50% 50%/0 0 clamp(60px,14vw,220px) clamp(60px,14vw,220px);position:relative;overflow:hidden}
+.word{font:300 clamp(112px,29vw,430px)/.78 Figtree,sans-serif;letter-spacing:-.065em;color:#fff;text-align:center;margin:0;user-select:none;white-space:nowrap}
+.word .sundot{display:inline-block;width:.19em;height:.095em;border-radius:.19em .19em 0 0;background:var(--ink);margin-left:.02em;vertical-align:baseline;transform-origin:bottom;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes rise{from{transform:translateY(.12em) scaleY(.2);opacity:0}to{transform:none;opacity:1}}
+.portrait{position:relative;z-index:2;width:min(460px,78vw);margin:clamp(-150px,-10vw,-44px) auto 0;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(60,35,0,.55);background:#c9a36a}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:up 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(40px) scale(1.04);opacity:0}to{transform:none;opacity:1}}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;padding:clamp(40px,6vw,80px) 0 clamp(30px,4vw,56px)}
+.intro h1{font-size:clamp(40px,5.2vw,58px);letter-spacing:-.035em}
+.intro p{margin:0;font-size:clamp(17px,1.6vw,20px);max-width:44ch}
+.statement{font:300 clamp(24px,3.3vw,40px)/1.22 Figtree,sans-serif;letter-spacing:-.02em;text-align:center;max-width:26ch;margin:0 auto;padding:0 0 clamp(90px,15vw,220px);text-wrap:balance}
+.statement b{font-weight:800}
+@media(max-width:700px){.intro{grid-template-columns:1fr}}
+@media(max-width:600px){.portrait{margin-top:-22px;width:74vw}.word{font-size:34vw}}
+</style>
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap">
+    <p class="word" aria-hidden="true">mani<span class="sundot"></span></p>
+    <div class="portrait">
+      <picture>
+        <source type="image/webp" srcset="images/mani-hero-800.webp 800w, images/mani-hero-1400.webp 1400w" sizes="(max-width:600px) 80vw, 460px">
+        <img src="images/mani-hero-1400.jpg" srcset="images/mani-hero-800.jpg 800w, images/mani-hero-1400.jpg 1400w" sizes="(max-width:600px) 80vw, 460px" width="1400" height="1750" alt="Mani G smiling at his writing desk as pages fly around him, a bookshelf behind" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="intro">
+      <h1 id="hero-h">Every story starts on a blank page.</h1>
+      <p>I'm Mani G. I trained as an engineer at NIT Warangal, then chose cinema. I've directed two Telugu feature films, written a novel, and I write regularly about the craft of telling stories.</p>
+    </div>
+    <p class="statement">I am an <b>engineer</b>, a <b>filmmaker</b>, an <b>author</b>, and a <b>storyteller</b>. I write about cinema, books, love, travel, and the small everyday moments that quietly turn into stories.</p>
+  </div>
+</section>
+
+<style>
+.films{background:var(--ink);color:#fff;padding:clamp(70px,9vw,130px) 0}
+.films h2{margin-bottom:clamp(30px,4vw,56px)}
+.bigword{font:300 clamp(64px,13vw,190px)/.8 Figtree,sans-serif;letter-spacing:-.06em;margin:0 0 -.12em;position:relative;z-index:0}
+.bigword i{display:inline-block;width:.19em;height:.095em;border-radius:.19em .19em 0 0;background:var(--sun);margin-left:.03em}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{position:relative;z-index:1;border-radius:28px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px}
+.card.gold{background:var(--sun);color:var(--ink)}.card.dark{background:#1a1a1a;color:#fff;border:1px solid #2c2c2c}
+.poster{display:block;aspect-ratio:2/3;width:min(300px,100%);margin:0 auto 10px;border-radius:14px;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);overflow:hidden;background:#222}
+.poster img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .6s}.card:hover .poster img{transform:scale(1.03)}
+.tag{font:600 13px Figtree,sans-serif;opacity:.8}
+.card h3{font-size:clamp(26px,2.6vw,32px)}
+.card p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.novel{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:20px}
+.book{width:clamp(150px,18vw,210px);aspect-ratio:2/3;border-radius:4px 12px 12px 4px;background:linear-gradient(90deg,#0f0f0f 0 7%,#1d1d1d 7% 9%,#151515 9%);color:#fff;padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:18px 24px 40px -18px rgba(0,0,0,.55),inset -2px 0 0 #333;font-family:Figtree,sans-serif}
+.book b{font:600 clamp(22px,2.4vw,27px)/1.25 'Noto Serif Telugu',serif;color:var(--sun)}.book b span{display:block}
+.book small{font-size:11px;opacity:.7}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.novel{grid-template-columns:1fr;justify-items:start}}
+</style>
+<section class="films" id="films" aria-labelledby="films-h">
+  <div class="wrap">
+    <h2 id="films-h">Stories on screen.</h2>
+    <p class="bigword" aria-hidden="true">screen<i></i></p>
+    <div class="grid2">
+      <article class="card gold">
+        <picture class="poster"><source type="image/webp" srcset="images/poster-thellavarithe-guruvaram.webp"><img src="images/poster-thellavarithe-guruvaram.jpg" alt="Thellavarithe Guruvaram poster" width="800" height="1067" loading="lazy"></picture>
+        <span class="tag">Feature film · 2021 · Streaming on aha</span>
+        <h3>Thellavarithe Guruvaram</h3>
+        <p>My debut feature, starring Sri Simha Koduri. It's streaming now on aha.</p>
+        <div class="row"><a class="btn" href="https://www.aha.video/" target="_blank" rel="noopener">Watch on aha</a></div>
+      </article>
+      <article class="card dark">
+        <picture class="poster"><source type="image/webp" srcset="images/poster-vidya-vasula-aham.webp"><img src="images/poster-vidya-vasula-aham.jpg" alt="Vidya Vasula Aham poster: a long long ego story" width="230" height="345" loading="lazy"></picture>
+        <span class="tag">Romantic comedy · 2024 · Streaming on aha</span>
+        <h3>Vidya Vasula Aham</h3>
+        <p>Rahul Vijay and Shivani Rajashekar play a newly married couple whose egos keep getting in the way of their love. I directed it and wrote the screenplay.</p>
+        <div class="row"><a class="btn light" href="https://www.aha.video/" target="_blank" rel="noopener">Watch on aha</a></div>
+      </article>
+    </div>
+
+    <p class="bigword" style="margin-top:clamp(60px,8vw,110px)" aria-hidden="true">paper<i></i></p>
+    <article class="card gold novel">
+      <div class="book" aria-hidden="true"><small>నవల · A novel</small><b lang="te"><span>నాన్నకు</span><span>ప్రేమ</span><span>కోపం</span><span>మర్యాదతో…</span></b><small>Mani G</small></div>
+      <div>
+        <span class="tag">Now on Amazon · My first novel</span>
+        <h3 style="margin:10px 0 12px;font-family:'Noto Serif Telugu',Figtree,serif;font-weight:500;line-height:1.35" lang="te">నాన్నకు ప్రేమ కోపం మర్యాదతో…</h3>
+        <p style="max-width:52ch">Every film I make starts as words on a page. My first novel, a Telugu novel, keeps it there: no camera, just a reader and their imagination. It's out now on Amazon.</p>
+        <div class="row"><a class="btn" href="https://amzn.in/d/01UWlTmt" target="_blank" rel="noopener">Get it on Amazon</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.about{position:relative;min-height:clamp(460px,62vw,720px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;margin:0 max(1.2vw,10px);border-radius:28px}
+.about img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 18%}
+.about::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.82))}
+.about .wrap{position:relative;z-index:1;padding-bottom:clamp(30px,5vw,64px);width:100%}
+.about h2{max-width:18ch}.about h2 em{font-style:normal;color:var(--sun)}
+.about p{max-width:52ch;font-size:19px;margin:16px 0 22px}
+@media(max-width:600px){.about{min-height:560px}.about img{object-position:62% 20%}.about::after{background:linear-gradient(180deg,rgba(0,0,0,0) 15%,rgba(0,0,0,.9) 60%)}.about p{font-size:17px}}
+</style>
+<section class="about" id="about" aria-labelledby="about-h">
+  <img src="images/mani-hero-1400.jpg" alt="" loading="lazy" width="1400" height="1750">
+  <div class="wrap">
+    <h2 id="about-h">Engineer by degree. <em>Filmmaker by choice.</em></h2>
+    <p>I studied engineering at NIT Warangal before choosing cinema. Two feature films and a novel later, the work still starts in the same place: a desk, a blank page and a story that won't leave me alone.</p>
+    <a class="btn light" href="https://www.instagram.com/manikanth_gelli/" target="_blank" rel="noopener">Follow along on Instagram</a>
+  </div>
+</section>
+
+<style>
+.craft{background:var(--sun);padding:clamp(70px,9vw,130px) 0;margin-top:-28px}
+.craft-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(28px,4vw,48px)}
+.craft-head p{margin:0;max-width:34ch;color:var(--brown)}
+.stripes{display:flex;gap:10px;height:clamp(380px,40vw,440px)}
+.stripe{flex:0 0 58px;border-radius:999px;background:#fbe7bd;cursor:pointer;position:relative;overflow:hidden;transition:flex .55s cubic-bezier(.2,.8,.2,1),border-radius .55s,background .3s;color:var(--brown)}
+.stripe .lab{position:absolute;inset:0;background:none;border:0;color:inherit;padding:0;cursor:pointer;border-radius:inherit}
+.stripe:nth-child(even){background:#fdf3dc}
+.stripe .lab span{position:absolute;left:50%;bottom:28px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font:600 12px Figtree,sans-serif;letter-spacing:.06em;white-space:nowrap;transition:opacity .2s}
+.stripe .lab span::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--sun);margin:14px auto 0}
+.stripe .body{position:absolute;inset:0;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity .25s;color:#fff;width:min(620px,70vw)}
+.stripe[data-open=true]{flex:1 1 auto;border-radius:28px;background:var(--brown);cursor:default}
+.stripe[data-open=true] .lab{opacity:0;pointer-events:none}.stripe[data-open=true] .body{opacity:1;visibility:visible;transition-delay:.25s}.stripe .body{visibility:hidden}
+.body .meta{font:600 13px Figtree,sans-serif;color:var(--sun)}
+.body h3{font-size:clamp(26px,3vw,36px)}
+.body p{margin:0;font-size:19px;max-width:46ch;color:#f3e6cc}
+.body a{margin-top:auto;font:500 15px Figtree,sans-serif;color:var(--sun);text-underline-offset:5px}
+@media(max-width:760px){.stripes{flex-direction:column;height:auto}.stripe{flex:none;height:54px;border-radius:999px}.stripe .lab span{writing-mode:horizontal-tb;transform:translateY(-50%);left:24px;top:50%;bottom:auto;display:flex;gap:12px;align-items:center}.stripe .lab span::after{margin:0}.stripe[data-open=true]{height:auto;min-height:300px}.stripe .body{position:relative;width:auto}}
+</style>
+<section class="craft" aria-labelledby="craft-h">
+  <div class="wrap">
+    <div class="craft-head">
+      <h2 id="craft-h">Notes on the craft.</h2>
+      <p>Small, hard-won lessons from writing and directing. Tap a stripe to open one.</p>
+    </div>
+    <div class="stripes" id="stripes"></div>
+  </div>
+</section>
+
+<style>
+.letters{background:var(--paper);padding:clamp(70px,9vw,130px) 0}
+.lgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.lgrid>div:first-child{position:sticky;top:100px}
+.letters .lede{font-size:19px;color:#3d3d3d;margin:18px 0 24px;max-width:40ch}
+.feat{background:var(--sun2);border-radius:28px;padding:clamp(22px,3vw,36px);margin-bottom:28px}
+.feat .meta{font:600 13px Figtree,sans-serif;color:var(--muted)}
+.feat h3{font-size:clamp(28px,3vw,38px);margin:10px 0 12px}
+.feat blockquote{margin:0 0 18px;font-size:20px;line-height:1.45;padding-left:16px;border-left:3px solid var(--ink)}
+.feat a{font:500 15px Figtree,sans-serif;text-underline-offset:5px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.tabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #d6d6d6;background:#fff;font:500 14px Figtree,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;padding:20px 0;border-bottom:1px solid #e8e8e8}
+.list .src{font:600 12px Figtree,sans-serif;color:#b07b10;padding-top:6px}
+.list h4{margin:0 0 4px;font:400 21px/1.2 Figtree,sans-serif;letter-spacing:-.015em}
+.list h4 a{text-decoration:none}.list h4 a:hover{text-decoration:underline;text-underline-offset:4px}
+.list p{margin:0;color:#666;font-size:16px}
+.list .alt{font:500 13px Figtree,sans-serif;color:#555;margin-top:6px;display:inline-block}
+.list time{font:400 13px Figtree,sans-serif;color:#888;white-space:nowrap;padding-top:6px}
+@media(max-width:860px){.lgrid{grid-template-columns:1fr}.lgrid>div:first-child{position:static}}
+@media(max-width:520px){.list li{grid-template-columns:1fr auto}.list .src{grid-column:1/-1;padding:0}}
+</style>
+<section class="letters" id="letters" aria-labelledby="letters-h">
+  <div class="wrap lgrid">
+    <div>
+      <h2 id="letters-h">Letters from Mani.</h2>
+      <p class="lede">I write about screenwriting, filmmaking and the creative life: the traps, the waiting, the small fixes that save a script. New essays land on Substack, and many are also on Medium.</p>
+      <div class="row">
+        <a class="btn" href="https://substack.com/@manikanthgelli" target="_blank" rel="noopener">Read on Substack →</a>
+        <a class="btn ghost" href="https://medium.com/@gellimanikanth" target="_blank" rel="noopener">Read on Medium →</a>
+      </div>
+    </div>
+    <div>
+      <article class="feat" id="feat"></article>
+      <div class="tabs" role="group" aria-label="Filter essays">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="s" aria-pressed="false">Substack</button>
+        <button type="button" data-f="m" aria-pressed="false">Medium</button>
+      </div>
+      <ul class="list" id="list"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{background:var(--ink);color:#fff;padding:clamp(70px,9vw,130px) 0}
+.fgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px)}
+.faq details{border-bottom:1px solid #2e2e2e}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:300 clamp(19px,1.8vw,22px)/1.3 Figtree,sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #555;display:grid;place-items:center;font-size:20px;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.faq details p{margin:0 0 22px;color:#cfcfcf;max-width:58ch}.faq details a{color:var(--sun)}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+</style>
+<section class="faq" aria-labelledby="faq-h">
+  <div class="wrap fgrid">
+    <h2 id="faq-h">Questions, answered.</h2>
+    <div>
+      <details><summary>Where can I watch your films?</summary><p>Both <em>Thellavarithe Guruvaram</em> (2021) and <em>Vidya Vasula Aham</em> (2024) stream on <a href="https://www.aha.video/" target="_blank" rel="noopener">aha</a>.</p></details>
+      <details><summary>What do you write about?</summary><p>Mostly the craft: structure, antagonists, foreshadowing, exposition, and the habits that help or hurt a writer. Sometimes books, love, travel and the everyday moments that become stories.</p></details>
+      <details><summary>Where can I read your essays?</summary><p>Everything new goes to <a href="https://substack.com/@manikanthgelli" target="_blank" rel="noopener">Substack</a> first, and many essays also live on <a href="https://medium.com/@gellimanikanth" target="_blank" rel="noopener">Medium</a>.</p></details>
+      <details><summary>Where can I buy your novel?</summary><p>My first novel, <span lang="te">నాన్నకు ప్రేమ కోపం మర్యాదతో…</span>, is available on <a href="https://amzn.in/d/01UWlTmt" target="_blank" rel="noopener">Amazon</a>.</p></details>
+      <details><summary>Can I invite you to a screening, workshop or talk?</summary><p>I'd love to hear about it. Send me a message on <a href="https://www.instagram.com/manikanth_gelli/" target="_blank" rel="noopener">Instagram</a> with the date, place and audience.</p></details>
+      <details><summary>How do I keep up with you?</summary><p>Subscribe on Substack for new essays, and follow <a href="https://www.instagram.com/manikanth_gelli/" target="_blank" rel="noopener">@manikanth_gelli</a> for behind-the-scenes work.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.cta{background:var(--ink);padding:0 0 clamp(70px,9vw,120px)}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cbox{border-radius:28px;padding:clamp(28px,4vw,52px);min-height:clamp(360px,36vw,460px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.cbox.gold{background:var(--sun)}.cbox.gold p{font-size:19px;max-width:40ch;margin:16px 0 0}
+.cbox.dark{background:#161616;color:#fff;align-items:center;justify-content:center;text-align:center}
+.cbox.dark .word{font-size:clamp(90px,13vw,190px);color:#fff}
+.cbox.dark .word .sundot{background:var(--sun);animation:none}
+.cbox.dark p{font:300 20px Figtree,sans-serif;margin:8px 0 0;color:#cfcfcf}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
+</style>
+<section class="cta" id="contact" aria-labelledby="cta-h">
+  <div class="wrap cgrid">
+    <div class="cbox gold">
+      <div><h2 id="cta-h">Have a story worth telling? Let's talk.</h2>
+      <p>Screenings, workshops, collaborations, or just a good conversation about cinema. My inbox is always open.</p></div>
+      <div class="row"><a class="btn" href="https://www.instagram.com/manikanth_gelli/" target="_blank" rel="noopener">Message me on Instagram</a></div>
+    </div>
+    <div class="cbox dark" aria-hidden="true">
+      <p class="word">mani<span class="sundot"></span></p>
+      <p>Stories on screen &amp; paper.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{background:var(--ink);color:#bdbdbd;border-top:1px solid #222;padding:clamp(50px,6vw,80px) 0 40px;font-size:16px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot .logo{color:#fff;font-size:26px}
+.foot p{max-width:40ch;margin:14px 0 0}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:400 15px Figtree,sans-serif}
+.foot a{text-decoration:none}.foot a:hover{color:var(--sun)}
+.fbase{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:50px;padding-top:24px;border-top:1px solid #222;font:400 13px Figtree,sans-serif;color:#8a8a8a}
+@media(max-width:700px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="logo" href="#top">mani<span> g.</span></a><p>Mani G is a Telugu filmmaker and author, director of Thellavarithe Guruvaram and Vidya Vasula Aham, writing stories on screen and on paper.</p></div>
+      <ul><li><a href="#top">Home</a></li><li><a href="#films">Films</a></li><li><a href="#letters">Writing</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      <ul><li><a href="https://www.instagram.com/manikanth_gelli/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://substack.com/@manikanthgelli" target="_blank" rel="noopener">Substack</a></li><li><a href="https://medium.com/@gellimanikanth" target="_blank" rel="noopener">Medium</a></li><li><a href="https://amzn.in/d/01UWlTmt" target="_blank" rel="noopener">Amazon</a></li></ul>
+    </div>
+    <div class="fbase"><span>© 2026 Mani G. All rights reserved.</span><span>Built by <a href="https://vamshicreates.tech" target="_blank" rel="noopener">Vamshi Creates</a></span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const S='https://manikanthgelli.substack.com/p/', M='https://medium.com/@gellimanikanth/';
+// Essays from Substack and Medium, newest first. s = Substack slug, m = Medium slug.
+const posts=[
+ {t:'The Treadmill Trap',d:'2026-07-11',s:'the-treadmill-trap',x:'Piling unrelated obstacles on a character drains momentum. Link every beat with "therefore" or "but".'},
+ {t:'The "Bad Guy Closes In" Sequence',d:'2026-07-07',s:'the-bad-guy-closes-in-sequence',m:'the-bad-guy-closes-in-sequence-629731ddbc60',x:'How to tighten the pressure on your hero through Act Two so the climax actually lands.'},
+ {t:'The Antagonist Is Not the Villain',d:'2026-07-06',s:'the-antagonist-is-not-the-villain',x:'Cartoon villains kill tension. Give your antagonist real logic and a reason we understand.'},
+ {t:"Chekhov's Gun vs. True Foreshadowing",d:'2026-07-05',s:'chekhovs-gun-vs-true-foreshadowing',m:'chekhovs-gun-vs-true-foreshadowing-a387aef90c84',x:'Obvious setups versus clues that grow out of character, hidden in plain sight.'},
+ {t:'The Hardest Part of Filmmaking Is Waiting',d:'2026-07-04',s:'the-hardest-part-of-filmmaking-is',m:'the-hardest-part-of-filmmaking-is-waiting-a28b142d96e8',x:'Between pitches, shoots and renders, patience is the skill nobody teaches.'},
+ {t:'The Iron Triangle of Indie Film (Pick Any Two)',d:'2026-07-02',s:'the-iron-triangle-of-indie-film-pick',m:'the-iron-triangle-of-indie-film-pick-any-two-d8052c37149e',x:'Good, fast, cheap. On a small budget, time is the currency you can still spend.'},
+ {t:'Fix It in the Script, Not in the Edit',d:'2026-06-30',s:'fix-it-in-the-script-not-in-the-edit',x:'Every problem is cheapest on the page. Catch it there before it costs you a reshoot.'},
+ {t:'Weaponizing Exposition',d:'2026-06-28',s:'weaponizing-exposition',m:'weaponizing-exposition-26604cce7e78',x:'Hide information inside conflict, and the dullest scene starts to crackle.'},
+ {t:'The Trap of "The Next Project"',d:'2026-06-27',s:'the-trap-of-the-next-project',m:'the-trap-of-the-next-project-02813c7dce88',x:'The shiny new idea always shows up when the draft gets hard. Park it, then finish.'},
+ {t:'The Illusion of Productive Research',d:'2026-06-26',s:'the-illusion-of-productive-research',x:'Looking things up mid-draft feels like work but breaks the flow. Mark it and move on.'},
+ {t:'The Tab That Kills Your Project',d:'2026-06-26',m:'the-tab-that-kills-your-project-1a1bd014a30b',x:'One quick search for a tiny detail, and an hour of writing is gone.'},
+ {t:'Turn Off the Internal Critic',d:'2026-06-25',m:'turn-off-the-internal-critic-9d49060e6050',x:'Stop trying to make it perfect. Just make it exist.'},
+ {t:'The Endless Scroll Is Killing Your Taste',d:'2026-06-24',m:'the-endless-scroll-is-killing-your-taste-f0c4f52df008',x:'When everything is available, nothing feels special. Taste needs scarcity.'},
+ {t:'The Trap of the Backup Plan',d:'2026-06-23',m:'the-trap-of-the-backup-plan-2cf27c80ab02',x:'A safety net can quietly become the reason you never jump.'}
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+const url=p=>p.s?S+p.s:M+p.m;
+const where=p=>p.s&&p.m?'Substack · Medium':p.s?'Substack':'Medium';
+
+// Featured latest letter
+const f=posts[0];
+document.getElementById('feat').innerHTML=`<span class="meta">Latest letter · ${esc(fmt(f.d))}</span><h3>${esc(f.t)}</h3><blockquote>${esc(f.x)}</blockquote><a href="${esc(url(f))}" target="_blank" rel="noopener">Read the letter →</a>`;
+
+// Filterable archive
+const list=document.getElementById('list');
+const render=k=>{
+  const rows=posts.slice(1).filter(p=>k==='all'||p[k]);
+  list.innerHTML=rows.map(p=>`<li><span class="src">${esc(where(p))}</span><div><h4><a href="${esc(k==='m'?M+p.m:url(p))}" target="_blank" rel="noopener">${esc(p.t)}</a></h4><p>${esc(p.x)}</p>${p.s&&p.m&&k!=='m'?`<a class="alt" href="${esc(M+p.m)}" target="_blank" rel="noopener">Also on Medium →</a>`:''}</div><time datetime="${esc(p.d)}">${esc(fmt(p.d))}</time></li>`).join('');
+};
+render('all');
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  render(b.dataset.f);
+}));
+
+// Craft stripes (accordion)
+const picks=[0,2,3,7,4,8,11];
+const short={0:'TREADMILL TRAP',2:'ANTAGONISTS',3:"CHEKHOV'S GUN",7:'EXPOSITION',4:'WAITING',8:'NEXT PROJECT',11:'INNER CRITIC'};
+const st=document.getElementById('stripes');
+st.innerHTML=picks.map((i,n)=>{const p=posts[i];return `<div class="stripe" data-open="${n===3}"><button type="button" class="lab" aria-expanded="${n===3}" aria-label="Open essay: ${esc(p.t)}"><span aria-hidden="true">${esc(short[i])}</span></button><div class="body"><span class="meta">Essay · ${esc(fmt(p.d))} · ${esc(where(p))}</span><h3>${esc(p.t)}</h3><p>${esc(p.x)}</p><a href="${esc(url(p))}" target="_blank" rel="noopener">Read the essay →</a></div></div>`}).join('');
+const stripes=[...st.children];
+const open=b=>stripes.forEach(x=>{x.dataset.open=x===b;x.querySelector('.lab').setAttribute('aria-expanded',x===b)});
+stripes.forEach(b=>{
+  b.addEventListener('click',()=>{if(b.dataset.open!=='true')open(b)});
+  b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:761px)').matches)open(b)});
+});
+}
+</script>
+</body>
+</html>
